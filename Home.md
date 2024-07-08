@@ -33,6 +33,8 @@ Argus data introduced "First X Byte" content capture in the 1990's, a feature th
 
 In Argus V5.0, the argus.conf file supports identifying protocols that are control planes, and indicating the amount of payload to capture.  The intent is to provide complete content capture for control plane and non-IP traffic, in order to provide DHCP, DNS, LDAP, and ARP content capture for network forensics, as well as providing a basic capability for identifying unknown traffic.
 
+This feature enables argus to capture the semantics for all control planes including name resolution, address resolution, address assignment, routing and forwarding, without having to do the actual protocol decoding in the sensor.  The ability to use this data is dependent on Argus Client programs to decode the content and provide utility for the capture data.
+
 ### New Encapsulation Support
 
 Argus is designed as an end-to-end transport flow monitor.  This means that Argus wants to find the transport protocol (L4) headers in order to report on the classic 5-tuple flow identifiers, (saddr, daddr, proto, sport, dport).  In modern networking, that means Argus may need to parse dozens of L2, sub-layer 3, L3, and tunnel protocol headers, in order to get to L4 (ie ppp, tcp, udp, udt).  The L4 headers and its content have a large number of key features needed to do operations (reachability, connectivity indicators), performance (sequence numbers, window advertisements, retransmission indications), and security verification (policy enforcement, randomizations, attack indications).
