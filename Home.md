@@ -17,7 +17,29 @@ High performance - As a stand-alone network sensor, Argus is designed to "keep u
 Dense Features - Argus has tried to be on the leading edge of network sensor technology by providing the most features of any general purpose network sensor.  We currently provide over 250+ network features that range from network object identifiers, metrics, packet dynamic measurements, behavioral data and selective content, in a very compact binary record format.
 
 
-One criticism of the Argus project is that we haven't been telling people what to do with their data, or how to do it, except through our examples.  But the purpose of the project was to create the sensor, in order to enable the industry to rely on high-grade network sensing.  We think we have been successful. 
+One criticism of the Argus project is that we haven't been telling people what to do with their data, or how to do it, except through our examples.  But the purpose of the project was to create the sensor, in order to enable the industry to rely on high-grade network sensing.  We think we have been successful.
+
+## Argus V5.0.0
+
+Argus V5.0 provides a few key features that enable a very large family of new network sensing features:
+
+### Extended Data Source ID
+In each argus record, there is a data element that identifies the source of the Argus record.  When you only have one Argus sensor, the ARGUS_MONITOR_ID doesn't seem too important, but when you have 100,000's of data sources, as you see in large cloud implementations or big enterprises, having a source id in each record is very important.  In network forensics analysis, Argus data may sit around for months before an attack is realized, and the data needed to support an investigation may have to come from dozens of sources, in order to understand how an intruder accomplished its campaign.  
+
+Argus V5.0 extended the ARUGS_MONITOR_ID from being a 32-bit integer, an IP address, or a 4-byte string, to 128-bits, which enables a UUID, and ethernet address or an IPv6 address to be a source id.  The UUID is critical, as each endpoint, asset, component, subsystem seems to have a UUID as an identifier, and Argus data can use these UUIDs as data source identifiers, a part of the zero-configuration strategy for endpoint argus.
+
+### Comprehensive Control Plane Data Capture
+Argus data introduced "First X Byte" content capture in the 1990's, a feature that has been critical to identifying covert channels and unknown service discovery in network infrastructure.  
+
+In Argus V5.0, the argus.conf file supports identifying protocols that are control planes, and indicating the amount of payload to capture.  The intent is to provide complete content capture for control plane and non-IP traffic, in order to provide DHCP, DNS, LDAP, and ARP content capture for network forensics, as well as providing a basic capability for identifying unknown traffic.
+
+### New Encapsulation Support
+
+Argus is designed as an end-to-end transport flow monitor.  This means that Argus wants to find the transport protocol (L4) headers in order to report on the classic 5-tuple flow identifiers, (saddr, daddr, proto, sport, dport).  In modern networking, that means Argus may need to parse dozens of L2, sub-layer 3, L3, and tunnel protocol headers, in order to get to L4 (ie ppp, tcp, udp, udt).  The L4 headers and its content have a large number of key features needed to do operations (reachability, connectivity indicators), performance (sequence numbers, window advertisements, retransmission indications), and security verification (policy enforcement, randomizations, attack indications).
+
+Argus V5.0 has or will add encapsulation discovery and parsing for VxLan, L2TP, GRE, and Geneve (UDP encapsulation), to name only a few.
+
+
 
 
 
